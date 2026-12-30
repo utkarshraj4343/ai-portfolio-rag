@@ -1,0 +1,1 @@
+Always use the google-genai SDK, never the legacy google-generativeai package. Use Gemini only—no Groq. Never modify or commit .env file, add that to .gitignore

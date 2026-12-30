@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────
+   Dual Signature Themes
+   1. "lab"  — Tactile Glass Laboratory (Warm Graphite + Copper)
+   2. "zine" — Swiss Kinetic Grid / Neo-Brutalist Zine (Off-White + Ink + Lime)
+   ─────────────────────────────────────────────────────────────── */
+
+:root,
+[data-theme="lab"] {
+  --bg: #111312;
+  --bg-pattern:
+    radial-gradient(circle at 18% 12%, rgba(224, 138, 75, 0.14), transparent 36%),
+    radial-gradient(circle at 82% 84%, rgba(119, 196, 160, 0.08), transparent 40%),
+    linear-gradient(rgba(242, 239, 233, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 239, 233, 0.03) 1px, transparent 1px);
+  --bg-pattern-size: auto, auto, 44px 44px, 44px 44px;
+
+  --surface: rgba(24, 27, 25, 0.78);
+  --surface-strong: rgba(29, 33, 31, 0.92);
+  --surface-alt: rgba(38, 43, 40, 0.65);
+  --surface-blur: blur(18px);
+
+  --ink: #f2efe9;
+  --muted: #9e9a90;
+  --border: rgba(242, 239, 233, 0.14);
+  --border-width: 1px;
+
+  --accent: #e08a4b;
+  --accent-ink: #111312;
+  --accent-soft: rgba(224, 138, 75, 0.14);
+  --accent-2: #77c4a0;
+  --accent-2-soft: rgba(119, 196, 160, 0.14);
+
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.25);
+  --radius-card: 20px;
+  --radius-pill: 9999px;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --user-bubble-bg: #e08a4b;
+  --user-bubble-ink: #111312;
+  --bot-bubble-bg: rgba(38, 43, 40, 0.85);
+  --bot-bubble-ink: #f2efe9;
+  --code-bg: #0b0d0c;
+  --code-ink: #e8e4dc;
+  --hover-shift-x: 0px;
+  --hover-shift-y: -2px;
+}
+
+[data-theme="zine"] {
+  --bg: #faf9f5;
+  --bg-pattern:
+    radial-gradient(rgba(17, 17, 17, 0.12) 1px, transparent 1px);
+  --bg-pattern-size: 22px 22px;
+
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --surface-alt: #f0eee6;
+  --surface-blur: none;
+
+  --ink: #111111;
+  --muted: #52504a;
+  --border: #111111;
+  --border-width: 2px;
+
+  --accent: #c6f135;
+  --accent-ink: #111111;
+  --accent-soft: #e9f9ad;
+  --accent-2: #2352ff;
+  --accent-2-soft: #e6ecff;
+
+  --shadow: 5px 5px 0px #111111;
+  --shadow-sm: 3px 3px 0px #111111;
+  --radius-card: 12px;
+  --radius-pill: 8px;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --user-bubble-bg: #2352ff;
+  --user-bubble-ink: #ffffff;
+  --bot-bubble-bg: #f0eee6;
+  --bot-bubble-ink: #111111;
+  --code-bg: #141414;
+  --code-ink: #f5f3ec;
+  --hover-shift-x: -2px;
+  --hover-shift-y: -2px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--bg);
+  background-image: var(--bg-pattern);
+  background-size: var(--bg-pattern-size);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+}
+
+.theme-card {
+  background: var(--surface);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 220ms ease;
+}
+
+.theme-card-interactive:hover {
+  transform: translate(var(--hover-shift-x), var(--hover-shift-y));
+  border-color: var(--accent);
+}
+
+.theme-panel {
+  background: var(--surface-strong);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.theme-chip {
+  background: var(--surface-alt);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  transition: transform 140ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.theme-chip-interactive:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.theme-btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.theme-btn-primary:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  filter: brightness(1.04);
+}
+
+.theme-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.theme-btn-ghost {
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-pill);
+  transition: transform 140ms ease, background-color 160ms ease;
+}
+
+.theme-btn-ghost:hover {
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+/* Highlight pulse when a visitor clicks a #resume citation chip */
+@keyframes resume-highlight {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent);
+  }
+  40% {
+    box-shadow: 0 0 0 6px var(--accent-soft), var(--shadow);
+  }
+  100% {
+    box-shadow: var(--shadow);
+  }
+}
+
+.highlight-pulse {
+  animation: resume-highlight 1.3s ease-out;
+}
+
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.streaming-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -2px;
+  background: var(--accent);
+  animation: cursor-blink 0.85s steps(1) infinite;
+}
+
+/* Clean custom scrollbars inside chat stream */
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+/* Markdown typography inside chat bubbles */
+.md-body {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.md-body > *:first-child {
+  margin-top: 0;
+}
+
+.md-body > *:last-child {
+  margin-bottom: 0;
+}
+
+.md-body p {
+  margin: 0.5rem 0;
+}
+
+.md-body ul,
+.md-body ol {
+  margin: 0.45rem 0;
+  padding-left: 1.25rem;
+}
+
+.md-body ul {
+  list-style-type: disc;
+}
+
+.md-body ol {
+  list-style-type: decimal;
+}
+
+.md-body li {
+  margin: 0.22rem 0;
+}
+
+.md-body strong {
+  font-weight: 700;
+}
+
+.md-body a {
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 500;
+}
+
+[data-theme="lab"] .md-body a {
+  color: var(--accent);
+}
+
+.md-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.6rem 0;
+  font-size: 0.82rem;
+}
+
+.md-body th,
+.md-body td {
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.55rem;
+  text-align: left;
+}
+
+.md-body th {
+  background: var(--surface-alt);
+  font-weight: 600;
+}
