@@ -22,8 +22,9 @@ export interface StreamCallbacks {
   signal?: AbortSignal
 }
 
-export const API_BASE_URL: string =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'
+export const API_BASE_URL: string = (
+  import.meta.env.VITE_API_URL || 'http://localhost:8000'
+).replace(/\/+$/, '')
 
 /**
  * Parse a single SSE event block ("event: ...\ndata: ...") into its name and payload.

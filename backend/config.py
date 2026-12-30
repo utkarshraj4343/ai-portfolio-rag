@@ -83,7 +83,7 @@ CHAT_RATE_LIMIT: str = "15/hour"
 
 ROUTE_SOURCE_FILTERS: dict[str, list[str]] = {
     "career": ["resume", "note"],
-    "technical": ["github_readme", "github_code", "note"],
+    "technical": ["github_readme", "github_code", "resume", "note"],
 }
 
 OFF_TOPIC_REDIRECT_MESSAGE: str = (
